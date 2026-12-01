@@ -41,7 +41,7 @@ session.
    Pages deploy is the one part left switched off, because turning it on is a
    repository setting.
 
-Held until the open questions are answered: B1, B4, B11, the LICENSE choice.
+Held until the open questions are answered: B4 and B11.
 
 ## Status
 
@@ -272,8 +272,9 @@ Security
 - M6 Dev-only logger. Closed, not built. The one `console.error`, in
   `app/src/lib/boot.ts`, is the only record of why a page failed to start, so
   it should reach production too. The specs fail any other console output.
-- S9 Licence and privacy clean-up. Template and names removed; LICENSE is
-  waiting on question 6.
+- S9 Licence and privacy clean-up. Done: the template and names are removed,
+  and the repo carries the MIT licence, with the GitHub account as the holder,
+  as the owner chose.
 
 Not done, and worth doing soon
 
@@ -311,4 +312,4 @@ that is reclaimed loses anything that was not pushed.
    Vue or Svelte; the screens are small enough to move.
 5. Approval needed for any AI server component. Replacing jQuery Mobile is
    done. The GitHub Pages demo is built but switched off; see T7.
-6. Which LICENSE should the repo carry?
+6. Which LICENSE should the repo carry? Answered: MIT.

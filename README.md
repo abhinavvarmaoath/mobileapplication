@@ -100,6 +100,10 @@ node tools/build-demo.mjs <empty directory>
 skipped until the repository variable `DEMO_PAGES` is `true` and Pages is set
 to deploy from GitHub Actions.
 
+## Licence
+
+MIT; see `LICENSE`.
+
 ## Layout
 
 - `app/*.html` are the page shells, one per screen, with the same names the
