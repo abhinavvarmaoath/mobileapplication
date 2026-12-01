@@ -22,7 +22,7 @@ read as JSON. No request carries a session, token or user id.
 
 | Endpoint | Method | Sent | Read from the reply | Page |
 | --- | --- | --- | --- | --- |
-| `login.php` | POST | `ID`, `password`, `slider2` (`student` or `professor`) | `status`: `Prof` opens the professor home, anything else the student home | `index.html` |
+| `login.php` | POST | `ID`, `password`, `slider2` (`student` or `professor`) | `status`: `Prof` opens the professor home, `Student` the student home, anything else is shown as a refused login | `index.html` |
 | `signup.php` | POST | `ID`, `password`, `name` four times (confirmation, name, email, phone), `Type` (`Student` or `Prof`) | `status`: `True` returns to the login page | `signup.html` |
 | `adduser.php` | POST | `class`, `description` | nothing; the page always says "Class added!" | `prohome.html` |
 | `get_course.php` | GET | nothing | array of `ID`, `CourseName` | `set`, `set1`, `set2`, `grade` |

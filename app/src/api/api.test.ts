@@ -239,20 +239,22 @@ describe("requests", () => {
 
 describe("replies", () => {
 	it.each([
-		['{"status":"Prof"}', true],
-		['{"status":"Student"}', false],
-		['{"status":"False"}', false],
-		["<html>not json</html>", false],
-		["[]", false],
-		["", false],
-	])("treats the login reply %s as professor: %s", async (body, professor) => {
+		['{"status":"Prof"}', "professor"],
+		['{"status":"Student"}', "student"],
+		['{"status":"False"}', null],
+		['{"status":"prof"}', null],
+		['{"status":""}', null],
+		["<html>not json</html>", null],
+		["[]", null],
+		["", null],
+	])("reads the login reply %s as %s", async (body, account) => {
 		const { api } = clientAnswering({ body });
 		const reply = await api.login({
 			id: "a",
 			password: "b",
 			account: "student",
 		});
-		expect(reply).toEqual({ professor });
+		expect(reply).toBe(account);
 	});
 
 	it.each([

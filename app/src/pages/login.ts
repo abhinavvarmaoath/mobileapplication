@@ -1,7 +1,7 @@
 import type { LoginAccount } from "../api";
 import { boot } from "../lib/boot";
 import { h } from "../lib/dom";
-import { renderForm } from "../lib/form";
+import { FormProblem, renderForm } from "../lib/form";
 
 void boot(({ api, root }) => {
 	const { element: form } = renderForm({
@@ -34,13 +34,18 @@ void boot(({ api, root }) => {
 		submit: "Login",
 		cancel: "Cancel",
 		async onSubmit(values) {
-			const { professor } = await api.login({
+			const account = await api.login({
 				id: values.ID ?? "",
 				password: values.password ?? "",
 				account: (values.slider2 ?? "student") as LoginAccount,
 			});
-			// Anything but a professor goes to the student home; see B1.
-			location.assign(professor ? "prohome.html" : "stuhome.html");
+			// Not which of the two was asked for, so as not to say which was wrong.
+			if (!account) {
+				throw new FormProblem("The username or password was not accepted.");
+			}
+			location.assign(
+				account === "professor" ? "prohome.html" : "stuhome.html",
+			);
 		},
 	});
 	root.replaceChildren(

@@ -1,4 +1,5 @@
 import { type App, expect, test } from "../support/app";
+import type { Reply } from "../support/backend";
 
 async function fillIn(app: App): Promise<void> {
 	await app.page.getByLabel("Username", { exact: true }).fill("ada");
@@ -47,14 +48,34 @@ test("sends a professor to the professor home", async ({ app }) => {
 	await expect(app.page).toHaveURL(/\/prohome\.html$/);
 });
 
-// Known bug B1: anything but "Prof", including a failure, opens the student home.
-test("sends every other reply to the student home, failures included", async ({
-	app,
-}) => {
-	app.backend.reply("login.php", { json: { status: "False" } });
+test("sends a student to the student home", async ({ app }) => {
+	app.backend.reply("login.php", { json: { status: "Student" } });
 	await logIn(app);
 	await expect(app.page).toHaveURL(/\/stuhome\.html$/);
 });
+
+// B1: a reply that is neither Prof nor Student is a refused login. It used to
+// open the student home.
+const refusals: Array<[string, Reply]> = [
+	["a False status", { json: { status: "False" } }],
+	["no status", { json: {} }],
+	["a reply that is not JSON", { text: "<html>oops</html>" }],
+];
+for (const [name, reply] of refusals) {
+	test(`refuses the login and stays on the page after ${name}`, async ({
+		app,
+	}) => {
+		app.backend.reply("login.php", reply);
+		await logIn(app);
+		await expect(app.page.getByRole("alert")).toHaveText(
+			"The username or password was not accepted.",
+		);
+		await expect(app.page).toHaveURL(/index\.html$/);
+		await expect(app.page.getByLabel("Username", { exact: true })).toHaveValue(
+			"ada",
+		);
+	});
+}
 
 test.describe("when the request does not work out", () => {
 	test("says so and stays on the page after a server error", async ({

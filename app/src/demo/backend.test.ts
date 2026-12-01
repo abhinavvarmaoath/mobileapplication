@@ -39,10 +39,10 @@ describe("the demo backend, used through the real client", () => {
 		const { api } = demo();
 		expect(
 			await api.login({ id: "a", password: "b", account: "professor" }),
-		).toEqual({ professor: true });
+		).toBe("professor");
 		expect(
 			await api.login({ id: "a", password: "b", account: "student" }),
-		).toEqual({ professor: false });
+		).toBe("student");
 	});
 
 	it("accepts any sign-up", async () => {

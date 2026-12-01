@@ -196,8 +196,12 @@ IDs come from the ideas report written before implementation started.
 
 Bugs
 
-- B1 Any login reply other than `Prof` opens the student home; no error shown.
-  Held: needs sample login replies.
+- B1 Any login reply other than `Prof` opened the student home, with no error.
+  Done as the owner chose: `Prof` and `Student` are the only successful
+  replies, and anything else shows "The username or password was not
+  accepted." `Student` is an assumption, since nobody has seen the server's
+  replies; if the live server says something else for a student, add it to
+  `login` in `app/src/api/endpoints.ts`.
 - B2 Save handlers say "saved" on error; some have no error handler. Done.
   `grades.html` still shows its placeholders, not a message, when loading
   fails.

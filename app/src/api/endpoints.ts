@@ -60,18 +60,25 @@ export function createApi(send: Send, bases: Bases) {
 		send({ method: "GET", url: `${bases.lookupBase}${endpoint}${query}` });
 
 	return {
-		/** Only a status of "Prof" is a professor; see B1 in the notes. */
+		/**
+		 * Who the server says has logged in, or null when it did not accept the
+		 * login. Only the statuses "Prof" and "Student" are a login; "Student" is
+		 * an assumption, as nobody has seen the server's reply (B1).
+		 */
 		async login(fields: {
 			id: string;
 			password: string;
 			account: LoginAccount;
-		}): Promise<{ professor: boolean }> {
+		}): Promise<LoginAccount | null> {
 			const body = await post("login.php", [
 				["ID", fields.id],
 				["password", fields.password],
 				["slider2", fields.account],
 			]);
-			return { professor: replyStatus(body) === "Prof" };
+			const status = replyStatus(body);
+			if (status === "Prof") return "professor";
+			if (status === "Student") return "student";
+			return null;
 		},
 
 		/** Sends four fields under the name "name"; see B4 in the notes. */
