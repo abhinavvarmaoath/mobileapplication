@@ -30,6 +30,16 @@ export interface ShellOptions {
 	heading: string;
 }
 
+/** With large text the tab bar scrolls, so start with the current tab in view. */
+function showCurrentTab(root: HTMLElement): void {
+	const bar = root.querySelector<HTMLElement>(".tabs ul");
+	const here = bar?.querySelector<HTMLElement>('[aria-current="page"]');
+	if (!bar || !here) return;
+	const offset =
+		here.getBoundingClientRect().left - bar.getBoundingClientRect().left;
+	bar.scrollLeft += offset - (bar.clientWidth - here.offsetWidth) / 2;
+}
+
 /**
  * Draws the header and the tab bar into root, and returns the main element
  * with its heading in place, ready for the screen's own content.
@@ -71,5 +81,6 @@ export function renderShell(
 		),
 		main,
 	);
+	showCurrentTab(root);
 	return main;
 }

@@ -118,3 +118,38 @@ test.describe("with larger text", () => {
 		});
 	}
 });
+
+test.describe("with larger text from the start", () => {
+	test.beforeEach(async ({ app }) => {
+		// Set as soon as the document has a root element, before the page draws.
+		await app.page.addInitScript(() => {
+			const watch = new MutationObserver(() => {
+				if (!document.documentElement) return;
+				document.documentElement.style.fontSize = "200%";
+				watch.disconnect();
+			});
+			watch.observe(document, { childList: true });
+		});
+	});
+
+	// The professor's five tabs are the ones that stop fitting.
+	for (const path of [
+		"prohome.html",
+		"set.html",
+		"set1.html",
+		"set2.html",
+		"grade.html",
+	]) {
+		test(`${path} opens with its own tab in view`, async ({ app }) => {
+			await app.open(path);
+			await app.idle();
+			const bar = await app.page.locator(".tabs ul").boundingBox();
+			const here = await app.page
+				.locator('.tabs [aria-current="page"]')
+				.boundingBox();
+			if (!bar || !here) throw new Error("The page has no tab bar");
+			expect(here.x).toBeGreaterThanOrEqual(bar.x - 1);
+			expect(here.x + here.width).toBeLessThanOrEqual(bar.x + bar.width + 1);
+		});
+	}
+});
