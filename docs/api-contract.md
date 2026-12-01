@@ -50,6 +50,16 @@ The pages link to these tools and each opens in a new tab. The addresses are
 | `video` | `https://www.gruveo.com/embed/` | video call widget | `videoCall.html` |
 | `student` | `https://varmapp.com/` | the same page for every student | `student.html` |
 
-The tools used to be framed inside the pages over plain HTTP. The HTTPS
-addresses are assumptions: those sites have not been checked and some may no
-longer exist.
+The tools used to be framed inside the pages over plain HTTP. On 2026-12-01 the
+three third-party sites were tried once with a plain HTTPS request, from a
+sandbox:
+
+- `greensheet`, `openloop.com`: answers over HTTPS, behind Cloudflare, which
+  challenged the request (403) as it would a script. The page itself is
+  unchecked.
+- `chat`, `www.hiippoo.com`: could not be reached at all (the connection to it
+  failed), so it is probably gone.
+- `video`, `www.gruveo.com`: answered 200 over HTTPS.
+
+`materials` and `student` (`varmapp.com`) and the backend were not contacted.
+Their HTTPS addresses are still assumptions.

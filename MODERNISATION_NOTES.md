@@ -245,8 +245,10 @@ Security
   they open in a native dialog with a sandboxed frame (`sandbox`,
   `referrerpolicy`, camera and microphone for the video tool only), created
   when it opens and removed when it closes. The policy allows frames from the
-  tool origins only while `embedTools` is on. The tool sites themselves are
-  unchecked and some may be gone.
+  tool origins only while `embedTools` is on. The tool sites were tried once
+  over HTTPS (see `docs/api-contract.md`): the chat site could not be reached
+  and is probably gone, which makes `chat.html` a dead end; set `tools.chat` to
+  `""` in the config to leave its link out.
 - S6 Content-Security-Policy. Done, as a meta tag that `tools/csp.mjs` builds
   from the config and a Vite plugin writes into every page. Scripts, styles and
   images may come only from the site itself, requests go only to it and the
@@ -290,7 +292,9 @@ Not done, and worth doing soon
 - U4 and U5, and the manual accessibility pass, listed under Phase 5.
 - Check the pages on a real phone and in real Safari. The specs run in
   Playwright's WebKit build, which is close to Safari but not the same.
-- Tool and backend HTTPS addresses are assumptions nobody has checked.
+- The backend's and `varmapp.com`'s HTTPS addresses are assumptions nobody has
+  checked. The backend is never contacted from here, and `varmapp.com` looks
+  like the owner's own site.
 
 Later phases, not approved yet
 
@@ -315,7 +319,8 @@ that is reclaimed loses anything that was not pushed.
 
 1. Can sample live replies be captured (login success and failure per role,
    save errors), or is the backend gone?
-2. Does the backend, and each third-party tool site, support HTTPS?
+2. Does the backend, and each third-party tool site, support HTTPS? Tried for
+   the three third-party sites only; see `docs/api-contract.md`.
 3. What does "max marks" mean in setup, and are marks graded out of it?
    Answered for now: marks are 0 to 100 everywhere (B11).
 4. Framework: none was used (the default). Say if you would rather have React,
