@@ -251,13 +251,18 @@ export function renderForm(spec: FormSpec): Form {
 				control.setAttribute("aria-invalid", "true");
 				control.setAttribute("aria-describedby", error.id);
 			}
-			items.push(
-				h(
-					"li",
-					{},
-					h("a", { href: `#${controls[0]?.id ?? field.name}` }, message),
-				),
+			const link = h(
+				"a",
+				{ href: `#${controls[0]?.id ?? field.name}` },
+				message,
 			);
+			// Following the link is left to the browser, and WebKit then reports
+			// the field as focused while typing goes nowhere.
+			link.addEventListener("click", (event) => {
+				event.preventDefault();
+				controls[0]?.focus();
+			});
+			items.push(h("li", {}, link));
 		}
 		summary.replaceChildren(
 			h("h2", {}, "There is a problem"),

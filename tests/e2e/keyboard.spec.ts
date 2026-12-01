@@ -143,6 +143,8 @@ test.describe("from the keyboard alone", () => {
 		await keyboard.press("Enter");
 		const username = app.page.getByLabel("Username", { exact: true });
 		await expect(username).toBeFocused();
+		// The page does the focusing, so the address is left as it was.
+		await expect(app.page).toHaveURL(/\/index\.html$/);
 		await keyboard.type("ada");
 		await expect(username).toHaveValue("ada");
 	});
