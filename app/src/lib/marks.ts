@@ -10,6 +10,9 @@ interface CategoryFields {
 	control: Control;
 }
 
+/** The most a mark can be, on the setup screen and where marks are graded (B11). */
+export const mostMarks = 100;
+
 /** One field per grading category, named after it, built from the shared list. */
 export function categoryFields({
 	label,

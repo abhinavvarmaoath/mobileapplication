@@ -248,22 +248,38 @@ test.describe("set.html", () => {
 		).toEqual(["75"]);
 	});
 
-	// Known issue B11: marks may go up to 500 here but grading stops at 100.
-	test("accepts a mark up to 500 and refuses one above it", async ({ app }) => {
+	// B11: setup used to allow 500 while grading stopped at 100.
+	test("accepts a mark up to 100 and refuses one above it", async ({ app }) => {
 		await app.open("set.html");
 		await chooseCourse(app.page, "CMPE 235");
-		await fill(app, { ...setupPages[0]?.entries, Homework: "501" });
+		await fill(app, { ...setupPages[0]?.entries, Homework: "101" });
 		await saveButton(app, "Save marks").click();
 		await expect(app.page.getByRole("alert")).toContainText(
-			"Homework must be between 0 and 500",
+			"Homework must be between 0 and 100",
 		);
 		expect(app.backend.callsTo("save_marks_setting.php")).toHaveLength(0);
-		await app.page.getByLabel("Homework", { exact: true }).fill("500");
+		await app.page.getByLabel("Homework", { exact: true }).fill("100");
 		await saveButton(app, "Save marks").click();
 		await expect
 			.poll(() => app.backend.callsTo("save_marks_setting.php"))
 			.toHaveLength(1);
 	});
+});
+
+// B11: the screens that set and use marks must not drift apart again.
+test("setup, grading and the estimate take the same most for a mark", async ({
+	app,
+}) => {
+	const limits: Array<string | null> = [];
+	for (const path of ["set.html", "grade.html", "viewGrades.html"]) {
+		await app.open(path);
+		limits.push(
+			await app.page
+				.getByLabel("Homework", { exact: true })
+				.getAttribute("max"),
+		);
+	}
+	expect(limits).toEqual(["100", "100", "100"]);
 });
 
 test.describe("set1.html", () => {

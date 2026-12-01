@@ -27,7 +27,7 @@ read as JSON. No request carries a session, token or user id.
 | `adduser.php` | POST | `class`, `description` | nothing; the page always says "Class added!" | `prohome.html` |
 | `get_course.php` | GET | nothing | array of `ID`, `CourseName` | `set`, `set1`, `set2`, `grade` |
 | `get_students_by_course.php` | GET | `courseId` | array of `ID`, `FirstName`, `LastName` | `grade.html` |
-| `save_marks_setting.php` | POST | `courseId`, `MHomework`, `MLabs`, `MProject`, `MPresentation`, `MMidterm`, `MFinal` (0 to 500) | nothing | `set.html` |
+| `save_marks_setting.php` | POST | `courseId`, `MHomework`, `MLabs`, `MProject`, `MPresentation`, `MMidterm`, `MFinal` (0 to 100) | nothing | `set.html` |
 | `save_percentage_setting.php` | POST | `courseId`, `PHomework`, `PLabs`, `PProject`, `PPresentation`, `PMidterm`, `PFinal` (0 to 100) | nothing; the page implies a non-200 reply means the total is not 100 | `set1.html` |
 | `save_grade_setting.php` | POST | `courseId`, `ARangeStart`, `ARangeEnd`, then the same for `B`, `C`, `D`, `F` (0 to 100) | nothing | `set2.html` |
 | `compute_and_save_grade.php` | POST | `CourseId`, `StudentId`, `MHomework` to `MFinal` (0 to 100) | `grade`, `percentage`, `totalMarks` | `grade.html` |

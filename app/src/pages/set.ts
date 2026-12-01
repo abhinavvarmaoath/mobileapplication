@@ -3,12 +3,9 @@ import { courseField, noCourses } from "../lib/courses";
 import { h } from "../lib/dom";
 import { refusedAs } from "../lib/failure";
 import { renderForm } from "../lib/form";
-import { categoryFields, readMarks } from "../lib/marks";
+import { categoryFields, mostMarks, readMarks } from "../lib/marks";
 import { renderShell } from "../lib/shell";
 import { loadInto } from "../lib/status";
-
-// B11: the old page allowed up to 500, so this one does too.
-const most = 500;
 
 void boot(async ({ api, root }) => {
 	const main = renderShell(root, {
@@ -30,8 +27,8 @@ void boot(async ({ api, root }) => {
 				fields: [
 					courseField(courses),
 					...categoryFields({
-						rule: { required: true, number: { min: 0, max: most } },
-						control: { kind: "number", min: 0, max: most, step: "any" },
+						rule: { required: true, number: { min: 0, max: mostMarks } },
+						control: { kind: "number", min: 0, max: mostMarks, step: "any" },
 					}),
 				],
 				submit: "Save marks",

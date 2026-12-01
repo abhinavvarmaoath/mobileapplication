@@ -3,7 +3,7 @@ import { courseField, noCourses } from "../lib/courses";
 import { h } from "../lib/dom";
 import { describeFailure, refusedAs } from "../lib/failure";
 import { renderForm } from "../lib/form";
-import { categoryFields, readMarks } from "../lib/marks";
+import { categoryFields, mostMarks, readMarks } from "../lib/marks";
 import { renderShell } from "../lib/shell";
 import { loadInto } from "../lib/status";
 
@@ -41,8 +41,8 @@ void boot(async ({ api, root }) => {
 						},
 					},
 					...categoryFields({
-						rule: { required: true, number: { min: 0, max: 100 } },
-						control: { kind: "number", min: 0, max: 100, step: "any" },
+						rule: { required: true, number: { min: 0, max: mostMarks } },
+						control: { kind: "number", min: 0, max: mostMarks, step: "any" },
 					}),
 				],
 				columns: 2,

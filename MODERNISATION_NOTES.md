@@ -41,7 +41,7 @@ session.
    Pages deploy is the one part left switched off, because turning it on is a
    repository setting.
 
-Held until the open questions are answered: B4 and B11.
+Held until the open question is answered: B4.
 
 ## Status
 
@@ -135,8 +135,9 @@ Result
   before anything is sent; sliders that started at 60 are number inputs; the
   signup password confirmation is compared in the browser; alert boxes became
   messages on the page; loading, error and retry states exist; the weights must
-  total 100 and grade ranges must not overlap or run backwards. B1, B10 and B11
-  are unchanged, and no request changed.
+  total 100 and grade ranges must not overlap or run backwards. B10 is
+  unchanged, B1 and B11 were settled afterwards (see the backlog), and no
+  request changed.
 - CI caught one real problem the local run did not: in an embedded tool's
   dialog, focus could land inside the frame, so Escape did not close it. The
   Close button now comes first and has the initial focus.
@@ -218,8 +219,12 @@ Bugs
   Done, and no page logs to the console now; the test fixture enforces it.
 - B9 Links point at a developer's local `file:///` path. Done.
 - B10 Student pages use fixed student and course ids. Blocked on the backend.
-- B11 Setup allows marks up to 500 but grading stops at 100. Held: needs a
-  product answer.
+- B11 Setup allowed marks up to 500 but grading stopped at 100. Done as the
+  owner chose: setup takes 0 to 100 too, from one `mostMarks` in
+  `app/src/lib/marks.ts` that setup, grading and the estimate screen share, and
+  a spec fails if they drift apart. Only the screen's check changed, not the
+  request. Anyone who needs marks above 100 has to change that one number and
+  find out what the server does with them.
 - B12 Grade ranges are not validated; a stray backslash is rendered. Done.
   The default 0-100 ranges overlap, so they cannot be saved untouched.
 - B13 Four pages load two jQuery and two jQuery Mobile copies. Done.
@@ -312,6 +317,7 @@ that is reclaimed loses anything that was not pushed.
    save errors), or is the backend gone?
 2. Does the backend, and each third-party tool site, support HTTPS?
 3. What does "max marks" mean in setup, and are marks graded out of it?
+   Answered for now: marks are 0 to 100 everywhere (B11).
 4. Framework: none was used (the default). Say if you would rather have React,
    Vue or Svelte; the screens are small enough to move.
 5. Approval needed for any AI server component. Replacing jQuery Mobile is
