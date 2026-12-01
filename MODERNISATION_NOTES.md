@@ -41,7 +41,10 @@ session.
    Pages deploy is the one part left switched off, because turning it on is a
    repository setting.
 
-Held until the open question is answered: B4.
+Settled with the owner on 2026-12-01: the MIT licence, B1 (a refused login shows
+an error), B11 (marks are 0 to 100 on setup too), pinning the action SHAs, and
+opening pull request 1 to `master`. Held until the open question is answered:
+B4.
 
 ## Status
 
@@ -49,9 +52,10 @@ Held until the open question is answered: B4.
 | --- | --- |
 | 1 Safety net | done |
 | 2 Clean-up | done |
-| 3 Bug fixes | done, except the held items |
+| 3 Bug fixes | done, except B4 (needs the server's field names) and B10 (needs the backend) |
 | 4 Hardening | done: S1, S5, S6, T7 (the Pages deploy is switched off) |
 | 5 New front end | done, except U4 and U5 (see the end of the Phase 5 section) |
+| Follow-ups | done: dev setup, keyboard and layout specs, three browsers, action pins, pre-commit hook, licence, B1, B11 |
 
 Commands are in `README.md`. In a sandbox without Playwright's own browser,
 set `CHROMIUM_EXECUTABLE_PATH` to a Chromium binary before `npm test`.
@@ -289,7 +293,14 @@ Security
 
 Not done, and worth doing soon
 
-- U4 and U5, and the manual accessibility pass, listed under Phase 5.
+- U4 and U5, which need the backend, and a pass with a real screen reader,
+  listed under Phase 5. B4 needs the server's field names, and B10 and S4 need
+  the backend.
+- Merge pull request 1, then switch the demo on: set the repository variable
+  `DEMO_PAGES` to `true` and choose GitHub Actions as the Pages source.
+- Majors left for a decision: secretlint 14, `@types/node` 26, and newer majors
+  than the pinned ones of checkout and setup-node (7) and upload-artifact (5 to
+  7).
 - Check the pages on a real phone and in real Safari. The specs run in
   Playwright's WebKit build, which is close to Safari but not the same.
 - The backend's and `varmapp.com`'s HTTPS addresses are assumptions nobody has
@@ -328,3 +339,5 @@ that is reclaimed loses anything that was not pushed.
 5. Approval needed for any AI server component. Replacing jQuery Mobile is
    done. The GitHub Pages demo is built but switched off; see T7.
 6. Which LICENSE should the repo carry? Answered: MIT.
+7. What are the field names `signup.php` expects (B4)? The page sends the
+   password confirmation, name, email and phone all under the name `name`.
