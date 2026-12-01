@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
 const port = Number(process.env.PORT ?? 5173);
-// Only needed where Playwright's own browser download is not available.
+// Only needed where Playwright's own Chromium download is not available.
 const executablePath = process.env.CHROMIUM_EXECUTABLE_PATH;
 
 export default defineConfig({
@@ -15,10 +15,19 @@ export default defineConfig({
 	use: {
 		baseURL: `http://127.0.0.1:${port}`,
 		viewport: { width: 390, height: 844 },
-		launchOptions: executablePath ? { executablePath } : {},
 		trace: "retain-on-failure",
 	},
-	projects: [{ name: "chromium", use: { browserName: "chromium" } }],
+	projects: [
+		{
+			name: "chromium",
+			use: {
+				browserName: "chromium",
+				launchOptions: executablePath ? { executablePath } : {},
+			},
+		},
+		{ name: "firefox", use: { browserName: "firefox" } },
+		{ name: "webkit", use: { browserName: "webkit" } },
+	],
 	webServer: {
 		command: "npm run build && node tools/serve.mjs dist",
 		url: `http://127.0.0.1:${port}/`,

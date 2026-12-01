@@ -29,7 +29,7 @@ jobs:
       - run: npm run check:budget
       - run: npm run scan:secrets
       - run: npm audit --audit-level=high
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm test
       - uses: actions/upload-artifact@v4
         if: failure()

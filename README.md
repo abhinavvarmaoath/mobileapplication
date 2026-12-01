@@ -37,15 +37,18 @@ forwarded.
 ## Test
 
 ```sh
-npx playwright install chromium   # once, on a fresh machine
+npx playwright install chromium firefox webkit   # once, on a fresh machine
 npm run test:unit                 # Vitest, for the TypeScript in app/
-npm run test:e2e                  # Playwright against a build, with a stubbed backend
-npm test                          # both
+npm run test:e2e                  # Playwright in all three browsers, against a build, with a stubbed backend
+npx playwright test --project=chromium   # one browser, for a quicker run
+npm test                          # unit and end-to-end
 npm run check                     # lint, types, HTML, secret and size checks, then the tests
 ```
 
-If Playwright's browser cannot be downloaded, point `CHROMIUM_EXECUTABLE_PATH`
-at a Chromium binary.
+The specs run in Chromium, Firefox and WebKit. WebKit is Playwright's build,
+which is close to Safari but is not Safari. If Playwright's Chromium cannot be
+downloaded, point `CHROMIUM_EXECUTABLE_PATH` at a Chromium binary; it applies to
+Chromium only.
 
 A page may have no axe finding (WCAG 2.2 AA and best practice, in light and
 dark, and in its main states), no HTML problem, and may load at most 50 KB,

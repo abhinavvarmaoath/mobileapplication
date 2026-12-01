@@ -138,6 +138,14 @@ Result
 - CI caught one real problem the local run did not: in an embedded tool's
   dialog, focus could land inside the frame, so Escape did not close it. The
   Close button now comes first and has the initial focus.
+- The specs run in Chromium, Firefox and WebKit (Playwright's build, not
+  Safari). The first runs found three things that were not Chromium's quirks:
+  the fixture read policy violations from the console, whose wording differs,
+  so it listens for `securitypolicyviolation` now; WebKit left a field
+  reported as focused but deaf to typing after an error summary link was
+  followed, so the link focuses the field itself; and the keyboard helper
+  measured before WebKit had scrolled to the focused control, so it waits for
+  scrolling to stop.
 - Keyboard-only specs (`tests/e2e/keyboard.spec.ts`, measured by
   `tests/support/keyboard.ts`) tab through every page in light and dark. Every
   control must be reached in document order, focus must leave the page and
@@ -158,13 +166,10 @@ Not done
   the what-if calculator). Each needs a backend answer first: a read endpoint
   for saved values, and the weights.
 - A manual screen-reader pass (VoiceOver, NVDA, TalkBack). The keyboard side is
-  automated, in Chromium only. Whether focus behaves the same in Firefox and
-  Safari is unchecked; the skip link, for one, relies on the browser moving its
-  starting point for the next Tab to the target.
+  automated, in Chromium, Firefox and WebKit.
 - U7 is partly done: the layout adapts between a phone and a wide screen, and
   forms go two to a row where that helps, but there is no container-query or
   landscape work.
-- Only Chromium has run the specs.
 
 ## Backlog
 
@@ -255,7 +260,8 @@ Not done, and worth doing soon
 
 - U4 and U5, and the manual accessibility pass, listed under Phase 5.
 - Pin the workflow actions to commit SHAs.
-- Check the pages on a real phone, and in Firefox and Safari.
+- Check the pages on a real phone and in real Safari. The specs run in
+  Playwright's WebKit build, which is close to Safari but not the same.
 - Tool and backend HTTPS addresses are assumptions nobody has checked.
 
 Later phases, not approved yet

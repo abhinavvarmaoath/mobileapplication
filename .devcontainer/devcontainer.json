@@ -1,7 +1,7 @@
 {
   "name": "Easy Grader",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
-  "postCreateCommand": "npm ci && npx playwright install --with-deps chromium",
+  "postCreateCommand": "npm ci && npx playwright install --with-deps chromium firefox webkit",
   "forwardPorts": [5173],
   "customizations": {
     "vscode": {
