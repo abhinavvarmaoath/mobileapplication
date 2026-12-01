@@ -54,6 +54,19 @@ for (const { page, key, button, address } of tools) {
 			expect(app.backend.hosts, "hosts contacted before the click").toEqual([]);
 		});
 
+		test("says that it opens in a new tab, without showing it", async ({
+			app,
+		}) => {
+			await app.open(page);
+			const link = app.page.getByRole("link", {
+				name: `${button} (opens in a new tab)`,
+				exact: true,
+			});
+			await expect(link).toBeVisible();
+			const note = await link.locator(".visually-hidden").boundingBox();
+			expect(note?.width, "width of the note on screen").toBeLessThanOrEqual(1);
+		});
+
 		test("opens the tool without handing it this page", async ({ app }) => {
 			await app.open(page);
 			const [tab] = await Promise.all([
@@ -89,7 +102,9 @@ test.describe("student.html", () => {
 	}) => {
 		await app.open("student.html");
 		const links = app.page.getByRole("main").getByRole("link");
-		await expect(links).toHaveText(students);
+		await expect(links).toHaveText(
+			students.map((name) => `${name} (opens in a new tab)`),
+		);
 		for (const link of await links.all()) {
 			await expect(link).toHaveAttribute("href", "https://varmapp.com/");
 			await expect(link).toHaveAttribute("target", "_blank");

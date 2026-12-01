@@ -63,5 +63,8 @@ export function toolLink(
 			rel: "noopener noreferrer",
 		},
 		label,
+		// A new tab changes what the back button does, which a screen reader
+		// would not otherwise say.
+		h("span", { class: "visually-hidden" }, " (opens in a new tab)"),
 	);
 }

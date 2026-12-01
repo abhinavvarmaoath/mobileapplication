@@ -26,6 +26,8 @@ async function misfits(page: Page): Promise<string[]> {
 				reachable ||= scrolls(getComputedStyle(up).overflowX);
 			}
 			const box = element.getBoundingClientRect();
+			// Text kept out of sight for a screen reader is clipped on purpose.
+			if (box.width <= 1 && box.height <= 1) continue;
 			if (
 				!reachable &&
 				box.width > 0 &&
