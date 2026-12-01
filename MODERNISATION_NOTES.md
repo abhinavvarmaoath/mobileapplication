@@ -159,17 +159,31 @@ Result
   fill (1.0:1); the tab bar's rings were cut off by the window; controls could
   scroll to rest entirely behind the tab bar (WCAG 2.4.11); and focus fell to
   the page after a form was submitted from its button and after Try again.
+- Layout specs (`tests/e2e/layout.spec.ts`) check every page at 320px wide, in
+  two landscape windows, with the text at 200% and with the text spacing of
+  WCAG 1.4.12: nothing may need sideways scrolling or be cut off. At 200% text
+  they found that the five professor tabs ran off the screen, the account type
+  cut off Professor, two-column forms pushed labels out of their column, and
+  select and textarea text ignored the text size. The tab bar now scrolls,
+  opening on the current tab; the account type stacks; forms drop to one column
+  by a container query in rem, so it follows the text size; and every control
+  takes the page's text size. Phones on their side already got the wide layout.
+- The accessibility tree of every page and several states (landmarks, headings,
+  names, live regions) was dumped and read, as the stand-in for a screen reader
+  that is not available here. It matched the intent: one h1 per page, banner,
+  navigation and main on every shell page, every control named, the error
+  summary and results announced. It found one gap, now fixed: the links that
+  open a new tab did not say so, and each now carries a visually hidden
+  "(opens in a new tab)".
 
 Not done
 
 - U4 (course setup as one screen with steps) and U5 (per-category weights and
   the what-if calculator). Each needs a backend answer first: a read endpoint
   for saved values, and the weights.
-- A manual screen-reader pass (VoiceOver, NVDA, TalkBack). The keyboard side is
-  automated, in Chromium, Firefox and WebKit.
-- U7 is partly done: the layout adapts between a phone and a wide screen, and
-  forms go two to a row where that helps, but there is no container-query or
-  landscape work.
+- A pass with a real screen reader (VoiceOver, NVDA, TalkBack). The keyboard
+  side and the accessibility tree are checked by specs, in Chromium, Firefox and
+  WebKit, but nobody has listened to the pages.
 
 ## Backlog
 
