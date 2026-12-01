@@ -67,8 +67,8 @@
 /* Radio buttons shown as a segmented control. */
 .choice-options {
 	display: grid;
-	grid-auto-flow: column;
-	grid-auto-columns: 1fr;
+	/* Side by side, or one above the other when large text leaves no room. */
+	grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
 	overflow: hidden;
 	border: 2px solid var(--border-strong);
 	border-radius: var(--radius);
@@ -137,9 +137,16 @@
 	opacity: 0.6;
 }
 
+/* minmax(0, ...) lets the columns shrink below an input's own width. */
 .form-pairs {
-	/* minmax(0, ...) lets the columns shrink below an input's own width. */
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-columns: minmax(0, 1fr);
+}
+
+/* Two to a row while the screen has room for two fields; rem follows the text size. */
+@container (min-width: 20rem) {
+	.form-pairs {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
 .form-pairs > :not(.field),
@@ -226,6 +233,7 @@
 	display: flex;
 	margin: 0;
 	padding: 0;
+	overflow-x: auto;
 	list-style: none;
 }
 
@@ -261,6 +269,7 @@ html {
 }
 
 .screen {
+	container-type: inline-size;
 	width: min(100% - 2 * var(--space-4), 40rem);
 	margin-inline: auto;
 	padding-block: var(--space-5) calc(var(--tabs-height) + var(--space-4));

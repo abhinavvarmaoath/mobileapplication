@@ -26,8 +26,10 @@ a {
 	text-underline-offset: 0.2em;
 }
 
+button,
 input,
-button {
+select,
+textarea {
 	font: inherit;
 }
 
