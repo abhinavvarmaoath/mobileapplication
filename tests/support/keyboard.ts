@@ -24,12 +24,12 @@ export interface Stop {
 }
 
 /**
- * Runs in the page, so it uses nothing from this file. Chromium reaches a
- * radio group once, at the chosen button, and a radio button is drawn by its
- * label, so both are allowed for.
+ * Runs in the page, so it uses nothing from this file. Browsers reach a radio
+ * group once, at the chosen button, and a radio button is drawn by its label,
+ * so both are allowed for. Given `focusFirst`, it puts focus on that stop
+ * before it looks, to start from a known place.
  */
-export function describeFocus(): Stop {
-	const active = document.activeElement;
+export function describeFocus(focusFirst?: number): Stop {
 	const isRadio = (element: Element | null): element is HTMLInputElement =>
 		element instanceof HTMLInputElement && element.type === "radio";
 
@@ -53,6 +53,10 @@ export function describeFocus(): Stop {
 		}
 		stops.push(element);
 	}
+	if (focusFirst !== undefined) {
+		(stops[focusFirst] as HTMLElement | undefined)?.focus();
+	}
+	const active = document.activeElement;
 	const sameStop = (stop: Element) =>
 		stop === active ||
 		(isRadio(stop) &&
@@ -179,6 +183,22 @@ export function describeFocus(): Stop {
 }
 
 /**
+ * Waits for scrolling to stop. Some browsers scroll to a control that has
+ * taken focus over the next few frames, not at once.
+ */
+async function settled(page: Page): Promise<void> {
+	await page.evaluate(async () => {
+		let last = Number.NaN;
+		let still = 0;
+		for (let frame = 0; frame < 120 && still < 3; frame++) {
+			await new Promise((resolve) => requestAnimationFrame(resolve));
+			still = window.scrollY === last ? still + 1 : 0;
+			last = window.scrollY;
+		}
+	});
+}
+
+/**
  * Presses Tab until focus leaves the page's controls, and reports every stop,
  * the last of them the one that left. Gives up after a hundred presses, which
  * is what a keyboard trap looks like.
@@ -187,19 +207,25 @@ export async function tabThrough(page: Page): Promise<Stop[]> {
 	const stops: Stop[] = [];
 	for (let press = 0; press < 100; press++) {
 		await page.keyboard.press("Tab");
-		const stop = await page.evaluate(describeFocus);
+		await settled(page);
+		const stop = await page.evaluate(describeFocus, undefined);
 		stops.push(stop);
 		if (stop.index === -1) break;
 	}
 	return stops;
 }
 
-/** Presses Shift+Tab that many times and reports each stop. */
-export async function tabBack(page: Page, presses: number): Promise<Stop[]> {
-	const stops: Stop[] = [];
-	for (let press = 0; press < presses; press++) {
+/**
+ * Walks back from the last of `count` controls with Shift+Tab, and reports
+ * every stop, the last control first. It starts there, not from outside the
+ * page, because browsers disagree about where Shift+Tab goes from there.
+ */
+export async function tabBack(page: Page, count: number): Promise<Stop[]> {
+	const stops: Stop[] = [await page.evaluate(describeFocus, count - 1)];
+	for (let press = 1; press < count; press++) {
 		await page.keyboard.press("Shift+Tab");
-		stops.push(await page.evaluate(describeFocus));
+		await settled(page);
+		stops.push(await page.evaluate(describeFocus, undefined));
 	}
 	return stops;
 }
