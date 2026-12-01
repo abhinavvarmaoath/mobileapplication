@@ -361,15 +361,19 @@ a.button {
 
 .rows {
 	display: grid;
+	/* minmax(0, ...) keeps a wide row from widening the whole grid. */
+	grid-template-columns: minmax(0, 1fr);
 	gap: var(--space-2);
 	margin: 0;
 }
 
+/* The value goes under its name when the two do not fit side by side. */
 .rows > div {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: baseline;
 	justify-content: space-between;
-	gap: var(--space-4);
+	gap: var(--space-1) var(--space-4);
 	padding: var(--space-3) var(--space-4);
 	background: var(--surface-raised);
 	border-radius: var(--radius);

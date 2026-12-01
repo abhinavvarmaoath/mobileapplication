@@ -82,6 +82,24 @@ test.describe("with larger text", () => {
 			expect(await misfits(app.page)).toEqual([]);
 		});
 
+		// Widths depend on the machine's fonts, and CI's system-ui is DejaVu Sans,
+		// one of the widest, so try that here whatever the machine has.
+		test(`${path} fits with the text at 200% in a wide font`, async ({
+			app,
+		}) => {
+			await app.open(path);
+			await app.idle();
+			await app.page.evaluate(() => {
+				document.documentElement.style.fontSize = "200%";
+				const sheet = new CSSStyleSheet();
+				sheet.replaceSync(
+					"* { font-family: 'DejaVu Sans', Verdana, sans-serif !important; }",
+				);
+				document.adoptedStyleSheets = [sheet];
+			});
+			expect(await misfits(app.page)).toEqual([]);
+		});
+
 		test(`${path} sets its controls in the size of the text around them`, async ({
 			app,
 		}) => {

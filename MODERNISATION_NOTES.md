@@ -170,6 +170,9 @@ Result
   opening on the current tab; the account type stacks; forms drop to one column
   by a container query in rem, so it follows the text size; and every control
   takes the page's text size. Phones on their side already got the wide layout.
+  The first CI run also found the result rows on the grades page overflowing in
+  the runner's wider system font, which this sandbox's font hid. The spec now
+  runs once more in DejaVu Sans, which CI uses, and the rows wrap.
 - The accessibility tree of every page and several states (landmarks, headings,
   names, live regions) was dumped and read, as the stand-in for a screen reader
   that is not available here. It matched the intent: one h1 per page, banner,
