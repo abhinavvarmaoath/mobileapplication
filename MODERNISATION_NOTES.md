@@ -59,12 +59,14 @@ set `CHROMIUM_EXECUTABLE_PATH` to a Chromium binary before `npm test`.
 Where the work differs from the plan:
 
 - Vitest runs the unit tests in `app/src`; it came with the typed API client.
-- Workflow actions use major tags (`checkout@v6`, `setup-node@v6`,
-  `upload-artifact@v4`, and in `pages.yml` `configure-pages@v6`,
-  `upload-pages-artifact@v5`, `deploy-pages@v5`). The Pages versions came from
-  a web search of cached results, so confirm them on the official releases
-  pages. Pin the tags to commit SHAs once the SHAs can be checked against the
-  official repositories; Dependabot keeps the tags current.
+- Every workflow action is pinned to a commit SHA, with its release in a
+  comment: checkout 6.1.0, setup-node 6.5.0, upload-artifact 4.6.2,
+  configure-pages 6.0.0, upload-pages-artifact 5.0.0, deploy-pages 5.0.1. The
+  SHAs were read with `git ls-remote --tags` from the official `actions/*`
+  repositories, which also confirmed that the Pages versions exist.
+  `tools/workflows.test.ts` fails on an action that is not pinned. Newer majors
+  exist for checkout and setup-node (7) and upload-artifact (5 to 7); Dependabot
+  will propose them, and moving to them is a decision.
 - Secret scanning uses secretlint instead of gitleaks so it runs locally and
   in CI without a third-party action.
 - No library ships any more. jQuery and jQuery Mobile were served from
@@ -241,7 +243,7 @@ Security
   `report-uri`) are up to whoever hosts the app.
 - S7 Form hygiene (`autocomplete`, input types, logging). Done. The form
   renderer sets `autocomplete` explicitly on each field.
-- S8 Supply-chain guardrails. Done except SHA pinning of actions.
+- S8 Supply-chain guardrails. Done, with the actions pinned to commits.
 - T7 Demo mode. Done: `app/src/demo` answers the contract in the browser when
   `demo` is true in the config, and `tools/build-demo.mjs` writes a demo copy
   of a build. `.github/workflows/pages.yml` publishes it but is skipped until the
@@ -273,7 +275,6 @@ Security
 Not done, and worth doing soon
 
 - U4 and U5, and the manual accessibility pass, listed under Phase 5.
-- Pin the workflow actions to commit SHAs.
 - Check the pages on a real phone and in real Safari. The specs run in
   Playwright's WebKit build, which is close to Safari but not the same.
 - Tool and backend HTTPS addresses are assumptions nobody has checked.
