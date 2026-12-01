@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+/test-results/
+/playwright-report/
+/blob-report/
+/dist/
+*.log
+_site/
