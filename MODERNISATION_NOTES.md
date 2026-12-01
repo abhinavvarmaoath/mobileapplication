@@ -241,6 +241,13 @@ Security
   checked against the published devcontainer schema and its image tag against
   the registry. `dev:live` needs the backend to allow the dev server's origin
   (CORS); nobody has checked that.
+- T6 Pre-commit hook. Done without a hooks package: `.githooks/pre-commit` runs
+  the lint on staged files, the type checks and the secret scan (about a
+  second), and `npm ci` points git at it (`tools/install-hooks.mjs`, tested).
+  The full suite stays in `npm run check` and CI.
+- M6 Dev-only logger. Closed, not built. The one `console.error`, in
+  `app/src/lib/boot.ts`, is the only record of why a page failed to start, so
+  it should reach production too. The specs fail any other console output.
 - S9 Licence and privacy clean-up. Template and names removed; LICENSE is
   waiting on question 6.
 
@@ -248,8 +255,6 @@ Not done, and worth doing soon
 
 - U4 and U5, and the manual accessibility pass, listed under Phase 5.
 - Pin the workflow actions to commit SHAs.
-- T6: pre-commit hooks (lefthook or husky), optional.
-- M6: a dev-only logger. The app has one `console.error`, so this is low value.
 - Check the pages on a real phone, and in Firefox and Safari.
 - Tool and backend HTTPS addresses are assumptions nobody has checked.
 

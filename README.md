@@ -56,6 +56,11 @@ the main journeys without a mouse. Every control is reached in order, shows a
 focus ring that can be seen, and is never hidden behind the tab bar, and focus
 is kept after a submit or a retry.
 
+Installing the dependencies points git at `.githooks`, whose pre-commit hook
+runs the lint on the staged files, the type checks and the secret scan, about a
+second in all. Skip it once with `git commit --no-verify`, or turn it off with
+`git config --unset core.hooksPath`.
+
 ## Configuration
 
 `app/public/js/config.js` holds the backend addresses and the links to

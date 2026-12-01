@@ -1,0 +1,7 @@
+#!/bin/sh
+# The checks that are quick enough to run on every commit. npm run check and CI
+# run everything else, including the browser specs.
+set -e
+npx --no-install biome check --staged --no-errors-on-unmatched
+npm run --silent typecheck
+npm run --silent scan:secrets
