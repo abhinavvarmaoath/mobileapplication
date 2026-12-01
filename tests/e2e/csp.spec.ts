@@ -61,9 +61,13 @@ test.describe("the browser enforces it", () => {
 			.toBe("EvalError");
 		expect(await app.page.evaluate('"ranInline" in window')).toBe(false);
 		expect(await app.page.evaluate('"ranEval" in window')).toBe(false);
+		// Each report names the directive, what was blocked and the whole policy.
 		await expect
 			.poll(() => app.cspViolations.join("\n"))
-			.toContain("inline script");
+			.toMatch(/script-src(-elem)? blocked inline:/);
+		await expect
+			.poll(() => app.cspViolations.join("\n"))
+			.toMatch(/script-src blocked eval:/);
 		app.takeCspViolations();
 	});
 
@@ -76,6 +80,7 @@ test.describe("the browser enforces it", () => {
 		);
 		expect(display).not.toBe("none");
 		await expect.poll(() => app.cspViolations.length).toBe(1);
+		expect(app.cspViolations[0]).toMatch(/^style-src(-attr)? blocked inline:/);
 		app.takeCspViolations();
 	});
 
@@ -92,7 +97,11 @@ test.describe("the browser enforces it", () => {
 		expect(fetched).toBe("refused");
 		await expect
 			.poll(() => app.cspViolations.join("\n"))
-			.toContain("frame-src 'none'");
+			.toMatch(/frame-src blocked https:\/\/frame\.example\.test\/?: /);
+		expect(app.cspViolations.join("\n")).toContain("frame-src 'none'");
+		expect(app.cspViolations.join("\n")).toMatch(
+			/connect-src blocked https:\/\/elsewhere\.example\.test\/?: /,
+		);
 		expect(app.cspViolations.join("\n")).toContain(
 			"connect-src 'self' https://rubypals.com",
 		);

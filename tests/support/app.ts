@@ -6,7 +6,7 @@ export class App {
 	readonly consoleErrors: string[] = [];
 	readonly consoleLogs: string[] = [];
 	readonly pageErrors: string[] = [];
-	/** Messages the browser printed about the page's own policy. */
+	/** Violations of the page's own policy, as the browser reported them. */
 	readonly cspViolations: string[] = [];
 	readonly dialogs: string[] = [];
 
@@ -17,14 +17,32 @@ export class App {
 		page.on("console", (message) => {
 			if (message.type() === "error") this.consoleErrors.push(message.text());
 			if (message.type() === "log") this.consoleLogs.push(message.text());
-			if (/Content Security Policy/i.test(message.text())) {
-				this.cspViolations.push(message.text());
-			}
 		});
 		page.on("pageerror", (error) => this.pageErrors.push(error.message));
 		page.on("dialog", async (dialog) => {
 			this.dialogs.push(dialog.message());
 			await dialog.dismiss();
+		});
+	}
+
+	/**
+	 * Listens for policy violations from the page's own event, not from the
+	 * console, whose wording differs between browsers. Call before opening a page.
+	 */
+	async watchPolicy(): Promise<void> {
+		await this.page.exposeFunction(
+			"reportPolicyViolation",
+			(report: string) => {
+				this.cspViolations.push(report);
+			},
+		);
+		await this.page.addInitScript(() => {
+			document.addEventListener("securitypolicyviolation", (event) => {
+				const report = `${event.effectiveDirective} blocked ${event.blockedURI}: ${event.originalPolicy}`;
+				(
+					window as unknown as { reportPolicyViolation(text: string): void }
+				).reportPolicyViolation(report);
+			});
 		});
 	}
 
@@ -50,6 +68,7 @@ export class App {
 export const test = base.extend<{ app: App }>({
 	app: async ({ page, context }, use) => {
 		const app = new App(page, await Backend.attach(context));
+		await app.watchPolicy();
 		await use(app);
 		// Leftover debug output would show up here in every spec.
 		expect(app.consoleLogs, "the page wrote to the console").toEqual([]);
